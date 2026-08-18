@@ -14,7 +14,6 @@ import { AuthModal } from '@/components/AuthModal';
 import { ExportModal } from '@/components/ExportModal';
 import { ChartConfig, Dataset } from '@/types';
 import { generateRecommendedCharts } from '@/lib/chart-generator';
-import confetti from 'canvas-confetti';
 
 export default function HomePage() {
   const [dataset, setDataset] = useState<Dataset | null>(null);
@@ -27,13 +26,14 @@ export default function HomePage() {
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
-  const handleDatasetLoaded = (newDataset: Dataset) => {
+  const handleDatasetLoaded = async (newDataset: Dataset) => {
     setDataset(newDataset);
     const recommended = generateRecommendedCharts(newDataset);
     setDashboardCharts(recommended);
     setActiveTab('dashboard');
 
     try {
+      const confetti = (await import('canvas-confetti')).default;
       confetti({
         particleCount: 40,
         spread: 50,
@@ -41,7 +41,7 @@ export default function HomePage() {
         colors: ['#6366f1', '#10b981', '#06b6d4'],
       });
     } catch (e) {
-      // ignore
+      // ignore in environments where canvas is not available
     }
   };
 

@@ -14,8 +14,6 @@ import {
 import { Dataset, ExecutiveReport } from '@/types';
 import { exportToCsv } from '@/lib/data-processing';
 import { generateAutoExecutiveReport } from '@/lib/chart-generator';
-import html2canvas from 'html2canvas';
-import { jsPDF } from 'jspdf';
 
 interface ExportModalProps {
   isOpen: boolean;
@@ -32,6 +30,7 @@ export function ExportModal({ isOpen, onClose, dataset }: ExportModalProps) {
   const exportAsPng = async () => {
     setIsExporting(true);
     try {
+      const html2canvas = (await import('html2canvas')).default;
       const element = document.getElementById('executive-dashboard-root');
       if (!element) throw new Error('Dashboard element not found');
 
@@ -56,6 +55,7 @@ export function ExportModal({ isOpen, onClose, dataset }: ExportModalProps) {
   const exportAsPdf = async () => {
     setIsExporting(true);
     try {
+      const { jsPDF } = await import('jspdf');
       const doc = new jsPDF({
         orientation: 'portrait',
         unit: 'pt',

@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: true,
+  reactStrictMode: false,
   images: {
     domains: [
       'avatars.githubusercontent.com',
@@ -8,8 +8,11 @@ const nextConfig = {
       'images.unsplash.com'
     ],
   },
-  webpack: (config) => {
-    config.resolve.fallback = { fs: false, path: false };
+  webpack: (config, { isServer }) => {
+    config.resolve.fallback = { fs: false, path: false, crypto: false };
+    if (isServer) {
+      config.externals = [...(config.externals || []), 'canvas', 'jsdom'];
+    }
     return config;
   },
 };
