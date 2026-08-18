@@ -3,6 +3,12 @@ import GoogleProvider from 'next-auth/providers/google';
 import GithubProvider from 'next-auth/providers/github';
 import CredentialsProvider from 'next-auth/providers/credentials';
 
+const getBaseUrl = () => {
+  if (process.env.NEXTAUTH_URL) return process.env.NEXTAUTH_URL;
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  return 'https://omniviz-ai.vercel.app';
+};
+
 export const authOptions: NextAuthOptions = {
   providers: [
     ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
@@ -10,6 +16,13 @@ export const authOptions: NextAuthOptions = {
           GoogleProvider({
             clientId: process.env.GOOGLE_CLIENT_ID,
             clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+            authorization: {
+              params: {
+                prompt: 'consent',
+                access_type: 'offline',
+                response_type: 'code',
+              },
+            },
           }),
         ]
       : []),
@@ -46,6 +59,12 @@ export const authOptions: NextAuthOptions = {
     strategy: 'jwt',
   },
   callbacks: {
+    async redirect({ url, baseUrl }) {
+      const targetBase = getBaseUrl();
+      if (url.startsWith('/')) return `${targetBase}${url}`;
+      else if (new URL(url).origin === new URL(targetBase).origin) return url;
+      return targetBase;
+    },
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
@@ -59,5 +78,5 @@ export const authOptions: NextAuthOptions = {
       return session;
     },
   },
-  secret: process.env.NEXTAUTH_SECRET || 'omniviz_super_secret_session_jwt_key_default',
+  secret: process.env.NEXTAUTH_SECRET || 'omniviz_ai_secret_super_secure_key_2026_x89f_deploy',
 };
