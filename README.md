@@ -15,7 +15,7 @@
   <b>Turn raw CSV, Excel, TSV, and JSON datasets into executive KPI dashboards, statistical anomaly scans, and multi-model AI insights in seconds.</b>
 </p>
 
-[✨ Live Features](#-features) • [🚀 Quick Start](#-quick-start) • [🧠 AI Engine Cascade](#-multi-model-ai-engine) • [🔐 Authentication](#-enterprise-authentication) • [🌐 1-Click Vercel Deploy](#-deploy-to-vercel)
+[✨ Features](#-features-matrix) • [🚀 Quick Start](#-quick-start-local-setup) • [🧠 AI Engine Cascade](#-multi-model-ai-engine) • [🔐 Authentication](#-enterprise-authentication) • [🌐 Deploy to Vercel](#-deploy-to-vercel)
 
 ---
 
@@ -26,7 +26,7 @@
 **OmniViz AI** is a production-grade enterprise data intelligence platform designed for executives, analysts, and engineering teams. Instead of spending hours manually configuring BI tools or writing Python scripts, users can simply **drop any dataset** into OmniViz to immediately unlock:
 
 1. **Autonomous Executive Dashboards**: Auto-generates high-level KPI cards and multi-axis charts tailored to the dataset's schema.
-2. **Multi-Model AI Data Analyst**: Conversational interface backed by **Groq LPU (Llama 3.3 70B)**, **Google Gemini 2.0 Flash**, **Mistral AI**, and **OpenRouter (DeepSeek / Nemotron)** with smart failover.
+2. **Multi-Model AI Data Analyst**: Conversational interface backed by **Mistral AI**, **Groq LPU (Llama 3.1 8B Instant / 3.3 70B)**, **Google Gemini (1.5 Flash / 2.0 Flash)**, and **OpenRouter (DeepSeek / Nemotron)** with smart failover.
 3. **Statistical Anomaly Surveillance**: Computes Z-Scores ($|z| > 2.5$), IQR dispersions, null distributions, and schema completeness.
 4. **Visual Chart Studio**: Interactive Recharts builder with 10+ visualization modes, custom color palettes, aggregations, and dual-axis overlays.
 5. **Code & Warehouse Workspace**: Instant generation and in-browser testing of Python (Pandas/Matplotlib), SQL (Snowflake/BigQuery/PostgreSQL), and JavaScript queries.
@@ -47,9 +47,9 @@ flowchart TD
     C --> G[🔍 Interactive Data Explorer]
     
     H[💬 Natural Language Query] --> I{🧠 Smart Auto-Router}
-    I -->|Sub-second LPU| J[Groq Llama 3.3 70B]
-    I -->|Multimodal Reasoning| K[Gemini 2.0 Flash]
-    I -->|Statistical Precision| L[Mistral AI]
+    I -->|Statistical Precision| J[Mistral AI]
+    I -->|Sub-second LPU| K[Groq Llama 3.1 / 3.3]
+    I -->|Multimodal Reasoning| L[Gemini 1.5 / 2.0 Flash]
     I -->|High Reasoning| M[OpenRouter DeepSeek]
     
     J & K & L & M --> N[🤖 Structured JSON & Chart Specs]
@@ -66,7 +66,7 @@ flowchart TD
 | Module | Features & Capabilities |
 | :--- | :--- |
 | **📂 Dataset Ingestion** | Drag-and-drop CSV, TSV, Microsoft Excel (`.xlsx`, `.xls`), and JSON. Includes **3 ready-to-test sample datasets** (SaaS Revenue & MRR, Global E-Commerce Sales, AI Accelerators Benchmark). |
-| **🧠 Multi-Model Cascade** | Ultra-low latency Groq inference (<400ms) with automatic failover to Gemini 2.0 Flash, Mistral, and DeepSeek on OpenRouter. |
+| **🧠 Multi-Model Cascade** | Ultra-low latency inference with automatic failover across Mistral AI, Groq LPU, Gemini 1.5 Flash, and DeepSeek on OpenRouter. |
 | **🔐 Authentication** | Enterprise OAuth 2.0 PKCE via Google Workspace & GitHub, plus **Zero-Config 1-Click Instant Demo Mode** for testing. |
 | **📈 Visual Chart Studio** | Vertical Bar, Horizontal Bar, Smooth Line, Area with Gradient Fill, Scatter Plot, Donut, Pie, Radar, and Composed Dual-Axis (Bar + Line). |
 | **🔍 Schema & Anomaly Audit** | Auto-inferred data types (`number`, `string`, `date`, `category`), Mean, Median, Std Dev, Min, Max, and Z-score outlier alerts. |
@@ -86,17 +86,17 @@ OmniViz AI comes pre-configured with multi-provider fallbacks:
                                      │
            ┌─────────────────────────┼─────────────────────────┐
            ▼                         ▼                         ▼
-   ⚡ Groq Cloud              ✨ Google Gemini           🔮 Mistral & OpenRouter
-  (Llama 3.3 70B)            (Gemini 2.0 Flash)          (Mistral + DeepSeek)
-   • Ultra-fast LPU           • High-context window       • Precision reasoning
-   • Sub-second latency       • Multimodal analytics      • Complex hypotheses
+   🔮 Mistral AI               ⚡ Groq Cloud             ✨ Google Gemini & DeepSeek
+  (mistral-small-latest)     (Llama 3.1 8B Instant)      (Gemini 1.5 Flash + DeepSeek)
+   • Precision reasoning      • Sub-second latency        • High-context window
+   • Statistical rigor        • Accelerated LPU engine    • Multimodal & Deep analysis
 ```
 
 ### Supported Models & Providers:
-- **Groq Cloud**: `llama-3.3-70b-versatile` (Primary) · `llama-3.1-8b-instant` (Fallback)
-- **Google Generative AI**: `gemini-2.0-flash`
-- **Mistral AI**: `mistral-small-latest`
-- **OpenRouter**: `deepseek/deepseek-v4-flash-0731` · `nvidia/nemotron-3-super-120b-a12b:free`
+- **Mistral AI**: `mistral-small-latest` (Primary statistical reasoning)
+- **Groq Cloud**: `llama-3.1-8b-instant` (Primary) · `llama-3.3-70b-versatile` (Fallback)
+- **Google Generative AI**: `gemini-1.5-flash` · `gemini-2.0-flash`
+- **OpenRouter**: `deepseek/deepseek-chat` · `nvidia/nemotron-3-super-120b-a12b:free`
 
 ---
 
@@ -113,7 +113,7 @@ OmniViz AI features a dedicated company authentication suite at `/login` with:
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/omniviz-ai.git
+git clone https://github.com/vishal-kumar9032/omniviz-ai.git
 cd omniviz-ai
 ```
 
@@ -123,7 +123,7 @@ npm install
 ```
 
 ### 3. Configure Environment Variables
-Create a `.env.local` file (or copy `.env.example`):
+Create a `.env` file (or copy `.env.example`):
 ```env
 # NextAuth Configuration
 NEXTAUTH_URL=http://localhost:3000
@@ -135,23 +135,28 @@ GOOGLE_CLIENT_SECRET=your_google_client_secret
 GITHUB_CLIENT_ID=your_github_client_id
 GITHUB_CLIENT_SECRET=your_github_client_secret
 
-# AI Model Providers
+# Groq LLM Provider
 GROQ_API_KEY=your_groq_api_key
 GROQ_BASE_URL=https://api.groq.com/openai/v1
 GROQ_CHAT_MODEL=llama-3.3-70b-versatile
 GROQ_FALLBACK_MODEL=llama-3.1-8b-instant
 
+# Google Gemini LLM Provider
 GEMINI_API_KEY=your_gemini_api_key
 GOOGLE_API_KEY=your_gemini_api_key
 GEMINI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
-GEMINI_CHAT_MODEL=gemini-2.0-flash
+GEMINI_CHAT_MODEL=gemini-1.5-flash
+GEMINI_FALLBACK_MODEL=gemini-2.0-flash
 
+# Mistral LLM Provider
 MISTRAL_API_KEY=your_mistral_api_key
 MISTRAL_BASE_URL=https://api.mistral.ai/v1
 MISTRAL_CHAT_MODEL=mistral-small-latest
 
+# OpenRouter LLM Provider
 OPENROUTER_API_KEY=your_openrouter_api_key
 OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+OPENROUTER_MODEL=deepseek/deepseek-chat
 ```
 
 ### 4. Run Development Server
@@ -168,8 +173,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 OmniViz AI is built natively on the **Next.js 14 App Router** and deploys to Vercel in 1 click:
 
 1. Push this repository to GitHub.
-2. Visit **[vercel.com/new](https://vercel.com/new)** and import the repository.
-3. In the **Environment Variables** panel, paste your environment keys from `.env.local`.
+2. Visit **[vercel.com/new](https://vercel.com/new)** and import `vishal-kumar9032/omniviz-ai`.
+3. In the **Environment Variables** panel, paste your environment keys from `.env`.
 4. Click **Deploy**. Vercel will build the optimized production package and serve it on a global edge network.
 
 ---
@@ -195,4 +200,4 @@ OmniViz AI is built natively on the **Next.js 14 App Router** and deploys to Ver
 
 ## 📄 License
 
-Distributed under the **MIT License**. See `LICENSE` for more information.
+Distributed under the **MIT License**.
